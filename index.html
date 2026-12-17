@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisor de PL/SQL · Guillermo Gallego</title>
+  <meta name="description" content="Pega tu código PL/SQL y mira qué fallos compilan sin queja pero rompen en producción. Todo ocurre en tu navegador.">
+  <meta name="theme-color" content="#0a0f12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f171b'/%3E%3Cpath d='M8 12h16' stroke='%23f1e9dc' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M8 20c2-3 4-3 6 0s4 3 6 0 3-2 4-1' fill='none' stroke='%23ff7a3d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/web/estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#editor">Saltar al editor</a>
+  <header>
+    <a class="marca" href="https://www.guillermogallego.dev">Guillermo Gallego</a>
+    <a href="https://github.com/guillermojuliangallegogonzalez/revisor-plsql">Código en GitHub</a>
+  </header>
+
+  <main>
+    <section class="entrada">
+      <h1>PL/SQL que compila y&nbsp;aun así falla</h1>
+      <p>Pega un paquete, un procedimiento o un disparador. El revisor busca errores que Oracle acepta sin quejarse. Tu código no sale de esta página.</p>
+    </section>
+
+    <section class="banco" aria-label="Revisor">
+      <div class="ejemplos" role="group" aria-label="Código de ejemplo"></div>
+      <div class="mesa">
+        <div class="editor">
+          <div class="numeros" aria-hidden="true"></div>
+          <div class="lienzo">
+            <pre aria-hidden="true"><code></code></pre>
+            <textarea id="editor" aria-label="Código PL/SQL" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+          </div>
+        </div>
+        <div class="resultado">
+          <p class="resumen" role="status"></p>
+          <ol class="hallazgos"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="reglas">
+      <h2>Las doce cosas que busca</h2>
+      <div class="lista"></div>
+    </section>
+
+    <section class="prosa">
+      <h2>Cómo funciona</h2>
+      <p>Primero parte el código en palabras, textos y signos. Entiende los textos con comillas dobladas, los <code>q'[…]'</code>, los comentarios y la compilación condicional. Después reconstruye la estructura: paquetes, procedimientos, bloques, bucles, ramas y manejadores de excepciones.</p>
+      <p>Las reglas recorren esa estructura. Por eso distinguen un <code>COMMIT</code> dentro de un bucle de otro en un procedimiento que el bucle llama, o asignar <code>NULL</code> en un <code>SET</code> de compararlo en un <code>WHERE</code>. La regla de inyección sigue además el texto a través de las variables hasta el <code>EXECUTE IMMEDIATE</code>.</p>
+      <h2>Qué no hace</h2>
+      <p>No se conecta a Oracle, así que no conoce tus tablas ni tus tipos y no puede decirte si una columna existe. Tampoco sigue un valor de un procedimiento a otro. Un aviso es un motivo para mirar, no una condena: si tienes una buena razón, escribe <code>-- revisor: ignorar nombre-de-la-regla</code> encima de la línea.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hecho por <a href="https://www.guillermogallego.dev">Guillermo Gallego</a>, desarrollador full stack en Málaga.</p>
+  </footer>
+  <script type="module" src="/src/web/principal.ts"></script>
+</body>
+</html>

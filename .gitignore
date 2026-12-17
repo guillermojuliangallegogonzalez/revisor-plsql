@@ -1,0 +1,5 @@
+node_modules
+dist
+sitio
+.DS_Store
+*.log
